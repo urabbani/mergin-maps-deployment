@@ -22,7 +22,6 @@ services:
       - /mnt/c/mergin-data/diagnostic_logs:/diagnostic_logs
     env_file:
       - .prod.env
-      - ../common/telemetry/.otel.env
     environment:
       - OTEL_SERVICE_NAME=backend
     depends_on:
@@ -39,7 +38,6 @@ services:
       - "host.docker.internal:host-gateway"
     env_file:
       - .prod.env
-      - ../common/telemetry/.otel.env
     environment:
       - GEVENT_WORKER=0
       - NO_MONKEY_PATCH=1
@@ -62,7 +60,6 @@ services:
       - /mnt/c/mergin-data/projects:/data
     env_file:
       - .prod.env
-      - ../common/telemetry/.otel.env
     environment:
       - GEVENT_WORKER=0
       - NO_MONKEY_PATCH=1
