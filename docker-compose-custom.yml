@@ -79,8 +79,12 @@ services:
     image: lutraconsulting/merginmaps-frontend:2025.7.3
     container_name: merginmaps-web
     restart: always
+    environment:
+      - BASE_URL=/mergin
     depends_on:
       - server
+    ports:
+      - "8081:8080"
     user: 101:999
     networks:
       - merginmaps
