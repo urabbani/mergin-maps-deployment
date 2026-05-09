@@ -53,6 +53,81 @@ docker compose -f docker-compose-custom.yml down
 docker compose -f docker-compose-custom.yml up -d
 ```
 
+## User Management
+
+All user management scripts are located in `~/` on the server.
+
+### List Users
+
+```bash
+./list-users.sh
+```
+
+Output shows: ID, Username, Email, Active status, Admin status
+
+### Create User + Add to Project
+
+```bash
+./add-surveyor.sh <username> <email> <password> <project_name> [role]
+```
+
+**Roles:**
+- `reader` - Can view and sync only
+- `editor` - Can edit and sync
+- `writer` - Can edit, sync, and upload (default)
+- `owner` - Full control including settings
+
+**Examples:**
+```bash
+# Create surveyor with writer access to leftbank project
+./add-surveyor.sh surveyor1 surveyor@gmail.com mypass123 leftbank
+
+# Create surveyor with owner access
+./add-surveyor.sh surveyor2 surveyor2@gmail.com pass456 leftbank owner
+```
+
+### Remove User from Project
+
+Keeps the user account but removes project access.
+
+```bash
+./rm-project-member.sh <username> <project_name>
+```
+
+**Example:**
+```bash
+./rm-project-member.sh surveyor1 leftbank
+```
+
+### Delete User Entirely
+
+⚠️ **Warning:** This permanently deletes the user account and removes them from all projects.
+
+```bash
+# Preview what will be deleted (SAFE)
+./rm-user.sh <username>
+
+# Actually delete the user (PERMANENT)
+./rm-user.sh <username> --confirm
+```
+
+**Example:**
+```bash
+# Preview
+./rm-user.sh surveyor1
+
+# Confirm deletion
+./rm-user.sh surveyor1 --confirm
+```
+
+### Create User via Flask (Direct)
+
+```bash
+docker exec merginmaps-server flask user create <username> <password> --email <email@example.com>
+```
+
+Note: This only creates the user. Use `add-surveyor.sh` to also grant project access.
+
 ## Version Control
 
 This repository contains the deployment configuration for Mergin Maps CE.
